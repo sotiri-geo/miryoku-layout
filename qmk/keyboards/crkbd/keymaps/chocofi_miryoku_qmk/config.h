@@ -9,6 +9,8 @@
 #ifndef FLOW_TAP_TERM
 #    define FLOW_TAP_TERM 150
 #endif
+#define FLOW_TAP_TERM_SHIFT 100
+#define FLOW_TAP_TERM_OTHER_HOME_ROW 200
 #ifndef CHORDAL_HOLD
 #    define CHORDAL_HOLD
 #endif

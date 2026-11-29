@@ -12,7 +12,8 @@ The layout is compiled directly into `keymap.c`. There is no dynamic keymap and 
 - Mods: home-row mods
 - Firmware tooling: QMK on `crkbd/rev1`
 - Controller target: RP2040 Pro Micro-compatible controller, built with `CONVERT_TO=rp2040_ce`
-- QMK behavior tuning: `TAPPING_TERM 350`, `QUICK_TAP_TERM 0`, `FLOW_TAP_TERM 150`, `CHORDAL_HOLD`, `HOLD_ON_OTHER_KEY_PRESS`
+- QMK behavior tuning: `TAPPING_TERM 350`, `QUICK_TAP_TERM 0`, `CHORDAL_HOLD`, `HOLD_ON_OTHER_KEY_PRESS`
+- Flow Tap windows are 100 ms for home-row Shift, 200 ms for the other home-row mods, and 150 ms for Space/NAV.
 
 ## Repo Contents
 

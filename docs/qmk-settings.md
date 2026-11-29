@@ -10,6 +10,8 @@ These are the QMK behavior settings paired with this layout to make home-row mod
 #define TAPPING_TERM 350
 #define QUICK_TAP_TERM 0
 #define FLOW_TAP_TERM 150
+#define FLOW_TAP_TERM_SHIFT 100
+#define FLOW_TAP_TERM_OTHER_HOME_ROW 200
 #define CHORDAL_HOLD
 #define HOLD_ON_OTHER_KEY_PRESS
 
@@ -43,7 +45,7 @@ The three tap-hold options work as a set, and QMK's documentation treats them th
 
 - `CHORDAL_HOLD` applies an opposite-hands rule: same-hand rolls resolve as taps, which avoids accidental home-row-mod activation while typing.
 - `HOLD_ON_OTHER_KEY_PRESS` lets opposite-hand chords resolve as holds the instant the other key goes down, which makes cross-hand shortcuts feel immediate.
-- `FLOW_TAP_TERM 150` protects fast typing by forcing tap behavior when a tap-hold key is pressed soon after a previous normal typing key.
+- Flow Tap protects fast typing by forcing tap behavior when an eligible tap-hold key is pressed soon after another typing key.
 
 ### `TAPPING_TERM 350`
 
@@ -62,13 +64,17 @@ Chordal Hold cannot help here. Its opposite-hands rule compares two *different* 
 
 The value must be defined explicitly as `0`. Deleting the define does not disable the feature — QMK falls back to `QUICK_TAP_TERM = TAPPING_TERM`, which here would mean a 350 ms window.
 
+### Flow Tap timing
+
+`get_flow_tap_term()` uses 100 ms for the home-row Shift keys (`T` and `N`) and 200 ms for the other home-row mods. The shorter Shift window lets intentional Shift chords work sooner after typing. The longer window gives the other mods more time to resolve as letters during typing. Space/NAV uses the 150 ms default.
+
 ### `is_flow_tap_key()`
 
 Flow Tap's default key set is `KC_SPC`, `KC_A`–`KC_Z`, `KC_DOT`, `KC_COMM`, `KC_SCLN` and `KC_SLSH`. It omits `KC_QUOT`, which on this layout sits on the right pinky.
 
 That leaves a gap: after an apostrophe, the next tap-hold key gets no Flow Tap protection, and Chordal Hold does not cover it either, because `'` is right-handed while `S` and `T` are left-hand mod-taps. Words like `don't`, `it's` and `can't` are the exposed cases. `keymap.c` overrides the callback to add `KC_QUOT`.
 
-The callback's mod guard is kept as-is, so Flow Tap still disables itself while GUI, Ctrl or Alt is held and cannot interfere with shortcuts.
+`get_flow_tap_term()` checks both keycodes with `is_flow_tap_key()`. Its modifier guard disables Flow Tap while GUI, Ctrl, or left Alt is held.
 
 ## Notes
 
