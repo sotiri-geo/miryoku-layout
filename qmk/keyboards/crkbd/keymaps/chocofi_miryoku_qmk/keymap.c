@@ -98,7 +98,7 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_
     'L', 'L', 'L', 'L', 'L',                         'R', 'R', 'R', 'R', 'R',
     'L', 'L', 'L', 'L', 'L',                         'R', 'R', 'R', 'R', 'R',
     'L', 'L', 'L', 'L', 'L',                         'R', 'R', 'R', 'R', 'R',
-                   '*', '*', '*',               '*', '*', '*'
+                   '*', 'L', '*',               '*', '*', '*'
 );
 
 // QMK's default omits KC_QUOT, which sits on the right pinky here. Without it,
