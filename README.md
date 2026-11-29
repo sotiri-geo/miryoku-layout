@@ -27,7 +27,7 @@ The layout is compiled directly into `keymap.c`. There is no dynamic keymap and 
 
 ![Layer overview](docs/layers-overview.svg)
 
-Empty caps in the diagram inherit from the base layer. Omitted matrix slots are not physical keys on the 36-key Chocofi.
+Blank caps are transparent and fall through to a lower active layer. Caps marked × are disabled on that layer. The diagram shows the 36 physical keys.
 
 ## Updating Another Chocofi
 
@@ -61,7 +61,7 @@ The keymap needs a QMK tree that provides `CHORDAL_HOLD` and `FLOW_TAP_TERM`. It
 - Miryoku-style layer usage centered around thumb keys
 - Navigation/edit, media/system, symbols, and numbers layers baked into `keymap.c`
 - Three editing macros implemented as custom keycodes in C
-- Caps Word, Layer Lock, and Repeat Key compiled in
+- Caps Word compiled in
 - Quick tap disabled outright, so re-pressing a home-row mod never repeats the letter instead of engaging the mod
 - `is_flow_tap_key()` extended to cover the apostrophe, which QMK's default set omits
 

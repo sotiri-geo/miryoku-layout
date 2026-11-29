@@ -106,7 +106,7 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT_split_
 // gap either because ' is right-handed while S and T are left-hand mod-taps.
 // That leaves don't, it's, and can't exposed at speed.
 bool is_flow_tap_key(uint16_t keycode) {
-    if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
+    if ((get_mods() & (MOD_MASK_CG | MOD_MASK_ALT)) != 0) {
         return false; // Disable Flow Tap on hotkeys.
     }
 

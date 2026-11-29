@@ -8,6 +8,7 @@
     .subtitle { fill: #94a3b8; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .legend { fill: #cbd5e1; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .ghost { fill: #0f172a; stroke: #334155; stroke-width: 1.5; }
+    .disabled { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-linecap: round; }
     .base { fill: #d9f99d; stroke: #84cc16; stroke-width: 1.5; }
     .nav { fill: #bfdbfe; stroke: #60a5fa; stroke-width: 1.5; }
     .media { fill: #fdba74; stroke: #f97316; stroke-width: 1.5; }
@@ -19,6 +20,7 @@
   <rect class="bg" x="0" y="0" width="1140" height="720" rx="24" />
 
   <defs>
+    <path id="disabled-mark" class="disabled" d="M-4 -4 L4 4 M4 -4 L-4 4" />
     <g id="board-frame">
       <rect class="ghost" x="20" y="48" width="44" height="30" rx="8" />
       <rect class="ghost" x="70" y="48" width="44" height="30" rx="8" />
@@ -119,7 +121,8 @@
     <text class="subtitle" x="20" y="42">Editing, arrows, and custom macros</text>
     <use href="#board-frame" />
 
-    <rect class="nav" x="278" y="48" width="44" height="30" rx="8" /><text class="keytext" x="300" y="63">Caps</text>
+    <rect class="nav" x="278" y="48" width="44" height="30" rx="8" />
+    <text class="keytext" aria-label="Caps Word"><tspan x="300" y="58">Caps</tspan><tspan x="300" y="68">Word</tspan></text>
     <rect class="nav" x="328" y="48" width="44" height="30" rx="8" /><text class="keytext" x="350" y="63">M2</text>
     <rect class="nav" x="378" y="48" width="44" height="30" rx="8" /><text class="keytext" x="400" y="63">Copy</text>
     <rect class="nav" x="428" y="48" width="44" height="30" rx="8" /><text class="keytext" x="450" y="63">Cut</text>
@@ -154,12 +157,20 @@
     <rect class="media" x="428" y="48" width="44" height="30" rx="8" /><text class="keytext" x="450" y="63">Vol+</text>
     <rect class="media" x="478" y="48" width="44" height="30" rx="8" /><text class="keytext" x="500" y="63">RGB+</text>
 
+    <use href="#disabled-mark" x="300" y="101" />
     <rect class="media" x="328" y="86" width="44" height="30" rx="8" /><text class="keytext" x="350" y="101">HypL</text>
     <rect class="media" x="378" y="86" width="44" height="30" rx="8" /><text class="keytext" x="400" y="101">HypD</text>
     <rect class="media" x="428" y="86" width="44" height="30" rx="8" /><text class="keytext" x="450" y="101">HypU</text>
     <rect class="media" x="478" y="86" width="44" height="30" rx="8" /><text class="keytext" x="500" y="101">HypR</text>
 
-    <rect class="media" x="278" y="166" width="44" height="30" rx="8" /><text class="keytext" x="300" y="181">Play</text>
+    <use href="#disabled-mark" x="300" y="139" />
+    <use href="#disabled-mark" x="350" y="139" />
+    <use href="#disabled-mark" x="400" y="139" />
+    <use href="#disabled-mark" x="450" y="139" />
+    <use href="#disabled-mark" x="500" y="139" />
+
+    <rect class="media" x="278" y="166" width="44" height="30" rx="8" />
+    <text class="keytext"><tspan x="300" y="176">Play/</tspan><tspan x="300" y="186">Pause</tspan></text>
     <rect class="media" x="328" y="166" width="44" height="30" rx="8" /><text class="keytext" x="350" y="181">Stop</text>
     <rect class="media" x="378" y="166" width="44" height="30" rx="8" /><text class="keytext" x="400" y="181">Mute</text>
   </g>
@@ -233,5 +244,8 @@
   </g>
 
   <rect class="ghost" x="24" y="692" width="24" height="16" rx="5" />
-  <text class="legend" x="58" y="704">Empty caps inherit from the base layer. Omitted matrix slots are not physical keys on the 36-key Chocofi.</text>
+  <text class="legend" x="58" y="704">Blank caps inherit from a lower layer.</text>
+  <rect class="ghost" x="354" y="692" width="24" height="16" rx="5" />
+  <use href="#disabled-mark" x="366" y="700" />
+  <text class="legend" x="388" y="704">Disabled on this layer.</text>
 </svg>

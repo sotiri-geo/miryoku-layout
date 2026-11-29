@@ -33,8 +33,8 @@ OLED_ENABLE         = no
 OLED_DRIVER         = SSD1306
 
 CAPS_WORD_ENABLE    = yes
-LAYER_LOCK_ENABLE   = yes
-REPEAT_KEY_ENABLE   = yes
+LAYER_LOCK_ENABLE   = no
+REPEAT_KEY_ENABLE   = no
 ```
 
 Mouse keys are disabled because the keymap has no mouse layer. RGB is disabled because the board has no LEDs driven by this firmware.
@@ -74,7 +74,7 @@ Flow Tap's default key set is `KC_SPC`, `KC_A`–`KC_Z`, `KC_DOT`, `KC_COMM`, `K
 
 That leaves a gap: after an apostrophe, the next tap-hold key gets no Flow Tap protection, and Chordal Hold does not cover it either, because `'` is right-handed while `S` and `T` are left-hand mod-taps. Words like `don't`, `it's` and `can't` are the exposed cases. `keymap.c` overrides the callback to add `KC_QUOT`.
 
-`get_flow_tap_term()` checks both keycodes with `is_flow_tap_key()`. Its modifier guard disables Flow Tap while GUI, Ctrl, or left Alt is held.
+`get_flow_tap_term()` checks both keycodes with `is_flow_tap_key()`. Its modifier guard disables Flow Tap while an Alt, Ctrl, or GUI modifier is active on either side.
 
 ## Notes
 
