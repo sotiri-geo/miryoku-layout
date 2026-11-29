@@ -10,7 +10,7 @@ These are the QMK behavior settings paired with this layout to make home-row mod
 #define TAPPING_TERM 350
 #define QUICK_TAP_TERM 0
 #define FLOW_TAP_TERM 150
-#define FLOW_TAP_TERM_SHIFT 100
+#define FLOW_TAP_TERM_SHIFT 125
 #define FLOW_TAP_TERM_OTHER_HOME_ROW 200
 #define CHORDAL_HOLD
 #define HOLD_ON_OTHER_KEY_PRESS
@@ -66,7 +66,7 @@ The value must be defined explicitly as `0`. Deleting the define does not disabl
 
 ### Flow Tap timing
 
-`get_flow_tap_term()` uses 100 ms for the home-row Shift keys (`T` and `N`) and 200 ms for the other home-row mods. The shorter Shift window lets intentional Shift chords work sooner after typing. The longer window gives the other mods more time to resolve as letters during typing. Space/NAV uses the 150 ms default.
+`get_flow_tap_term()` uses 125 ms for the home-row Shift keys (`T` and `N`) and 200 ms for the other home-row mods. The shorter Shift window lets intentional Shift chords work sooner after typing. The longer window gives the other mods more time to resolve as letters during typing. Space/NAV uses the 150 ms default.
 
 ### `is_flow_tap_key()`
 
