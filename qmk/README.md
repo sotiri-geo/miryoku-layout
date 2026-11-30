@@ -6,7 +6,7 @@ This directory contains the custom keymap source used to build the firmware in `
 keyboards/crkbd/keymaps/chocofi_miryoku_qmk/
 ```
 
-It bakes the layout directly into `keymap.c`, including the three editing macros as custom keycodes. There is no dynamic keymap and no EEPROM-stored settings, so this source fully describes what the keyboard does.
+It bakes the layout directly into `keymap.c`, including the `gd` editing macro as a custom keycode. There is no dynamic keymap and no EEPROM-stored settings, so this source fully describes what the keyboard does.
 
 To rebuild, copy the keymap folder into a QMK checkout and compile:
 

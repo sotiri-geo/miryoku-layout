@@ -12,9 +12,7 @@ enum layers {
 };
 
 enum custom_keycodes {
-    M_3W = SAFE_RANGE,
-    M_3B,
-    M_GD,
+    M_GD = SAFE_RANGE,
 };
 
 #define KC_XXXXX KC_NO
@@ -45,7 +43,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_NAV] = LAYOUT_split_3x5_3(
         KC_____, KC_____, KC_____, KC_____, KC_____,                          CW_TOGG, M_GD,    KC_COPY, KC_CUT,  KC_UNDO,
         KC_____, KC_____, KC_____, KC_____, KC_____,                          RCTL(KC_GRV), KC_LEFT, KC_DOWN, KC_UP, KC_RGHT,
-        KC_____, KC_____, KC_____, KC_____, KC_____,                          KC_INS,  M_3B,    LCTL(KC_D), RCTL(KC_U), M_3W,
+        KC_____, KC_____, KC_____, KC_____, KC_____,                          KC_INS,  LAG(KC_LEFT), LCTL(KC_D), RCTL(KC_U), LAG(KC_RGHT),
                                    KC_____, KC_____, KC_____,        KC_ENT,  KC_BSPC, KC_TAB
     ),
 
@@ -72,23 +70,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (!record->event.pressed) {
-        return true;
-    }
-
-    switch (keycode) {
-        case M_3W:
-            tap_code16(KC_3);
-            tap_code16(KC_W);
-            return false;
-        case M_3B:
-            tap_code16(KC_3);
-            tap_code16(KC_B);
-            return false;
-        case M_GD:
-            tap_code16(KC_G);
-            tap_code16(KC_D);
-            return false;
+    if (record->event.pressed && keycode == M_GD) {
+        tap_code16(KC_G);
+        tap_code16(KC_D);
+        return false;
     }
 
     return true;

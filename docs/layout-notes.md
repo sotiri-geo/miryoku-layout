@@ -25,7 +25,7 @@ Thumb keys:
 
 ## Layers
 
-- Layer 1 is the main navigation and edit layer.
+- Layer 1 is the main navigation and edit layer. Hold Space and press `H` for the previous Chrome tab or `/` for the next tab on macOS.
 - Layer 2 holds media, RGB, and system controls.
 - Layer 3 is the shifted symbol layer.
 - Layer 4 is the number and unshifted symbol layer.
@@ -42,8 +42,4 @@ The keymap uses `LAYOUT_split_3x5_3`, and `keymap.c` defines a `chordal_hold_lay
 
 ## Macros
 
-Three editing macros are implemented as custom keycodes in C:
-
-- `M_3W` types `3w`
-- `M_3B` types `3b`
-- `M_GD` types `gd`
+The `M_GD` editing macro types `gd`.

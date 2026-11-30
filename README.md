@@ -60,7 +60,7 @@ The keymap needs a QMK tree that provides `CHORDAL_HOLD` and `FLOW_TAP_TERM`. It
 - Colemak-DH base layer with home-row mods on `A R S T` and `O I E N`
 - Miryoku-style layer usage centered around thumb keys
 - Navigation/edit, media/system, symbols, and numbers layers baked into `keymap.c`
-- Three editing macros implemented as custom keycodes in C
+- NAV shortcuts for switching Chrome tabs on macOS and a `gd` editing macro
 - Caps Word compiled in
 - Quick tap disabled outright, so re-pressing a home-row mod never repeats the letter instead of engaging the mod
 - `is_flow_tap_key()` extended to cover the apostrophe, which QMK's default set omits
